@@ -16,7 +16,11 @@
     return { clicks: 0, best: state.best };
   }
 
-  var api = { createGame: createGame, click: click, reset: reset };
+  function describe(state) {
+    return 'Clicks: ' + state.clicks + ', Best: ' + state.best;
+  }
+
+  var api = { createGame: createGame, click: click, reset: reset, describe: describe };
 
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = api;
