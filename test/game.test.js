@@ -22,3 +22,35 @@ test('reset leaves the input state unchanged', () => {
   assert.strictEqual(state.clicks, 2);
   assert.notStrictEqual(next, state);
 });
+
+test("a new game's best is zero", () => {
+  assert.strictEqual(createGame().best, 0);
+});
+
+test('the best follows the clicks', () => {
+  let state = createGame();
+  state = click(state);
+  assert.strictEqual(state.best, 1);
+  state = click(state);
+  assert.strictEqual(state.best, 2);
+  state = click(state);
+  assert.strictEqual(state.best, 3);
+});
+
+test('the best is kept across a reset', () => {
+  const state = click(click(click(createGame())));
+  const afterReset = reset(state);
+  assert.strictEqual(afterReset.clicks, 0);
+  assert.strictEqual(afterReset.best, 3);
+  const afterClicks = click(click(afterReset));
+  assert.strictEqual(afterClicks.best, 3);
+});
+
+test('a reset leaves its input state unchanged', () => {
+  const state = click(click(createGame()));
+  const next = reset(state);
+  assert.strictEqual(state.clicks, 2);
+  assert.strictEqual(state.best, 2);
+  assert.strictEqual(next.clicks, 0);
+  assert.notStrictEqual(next, state);
+});
