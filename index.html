@@ -7,12 +7,41 @@
   <style>
     body { font-family: system-ui, sans-serif; text-align: center; margin-top: 4rem; }
     #target { font-size: 2rem; padding: 1rem 2rem; cursor: pointer; }
+    #status { font-size: 1.25rem; margin: 1.5rem 0 0; }
+    #reset { margin-top: 1rem; padding: 0.5rem 1.5rem; cursor: pointer; }
   </style>
 </head>
 <body>
   <h1>Click Game</h1>
   <p>Click the button as many times as you can.</p>
   <button id="target" type="button">Click me</button>
+  <p id="status" aria-live="polite"></p>
+  <button id="reset" type="button">Reset</button>
   <script src="game.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var state = ClickGame.createGame();
+      var status = document.getElementById('status');
+      var target = document.getElementById('target');
+      var resetButton = document.getElementById('reset');
+
+      function render() {
+        status.textContent = ClickGame.describe(state);
+      }
+
+      target.addEventListener('click', function () {
+        state = ClickGame.click(state);
+        render();
+      });
+
+      resetButton.addEventListener('click', function () {
+        state = ClickGame.reset(state);
+        render();
+      });
+
+      render();
+    })();
+  </script>
 </body>
 </html>
