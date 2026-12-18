@@ -3,15 +3,17 @@
   'use strict';
 
   function createGame() {
-    return { clicks: 0 };
+    return { clicks: 0, best: 0 };
   }
 
   function click(state) {
-    return { clicks: state.clicks + 1 };
+    var clicks = state.clicks + 1;
+    var best = clicks > state.best ? clicks : state.best;
+    return { clicks: clicks, best: best };
   }
 
   function reset(state) {
-    return { clicks: 0 };
+    return { clicks: 0, best: state.best };
   }
 
   var api = { createGame: createGame, click: click, reset: reset };
