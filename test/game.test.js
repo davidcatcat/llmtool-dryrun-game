@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert');
-const { createGame, click } = require('../game.js');
+const { createGame, click, reset } = require('../game.js');
 
 test('new game starts at zero clicks', () => {
   assert.strictEqual(createGame().clicks, 0);
@@ -9,4 +9,16 @@ test('new game starts at zero clicks', () => {
 
 test('click increments the click count', () => {
   assert.strictEqual(click(click(createGame())).clicks, 2);
+});
+
+test('reset returns a state with zero clicks after clicks', () => {
+  const state = click(click(createGame()));
+  assert.strictEqual(reset(state).clicks, 0);
+});
+
+test('reset leaves the input state unchanged', () => {
+  const state = click(click(createGame()));
+  const next = reset(state);
+  assert.strictEqual(state.clicks, 2);
+  assert.notStrictEqual(next, state);
 });
