@@ -10,7 +10,11 @@
     return { clicks: state.clicks + 1 };
   }
 
-  var api = { createGame: createGame, click: click };
+  function reset(state) {
+    return { clicks: 0 };
+  }
+
+  var api = { createGame: createGame, click: click, reset: reset };
 
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = api;
