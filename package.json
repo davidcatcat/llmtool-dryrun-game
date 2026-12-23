@@ -3,6 +3,9 @@
   "version": "0.0.1",
   "private": true,
   "description": "Isolated dry-run target for llmtool cross-repo testing. Not a product.",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "test": "node --test test/*.test.js"
   }
