@@ -3,44 +3,68 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Click Game</title>
+  <title>10-Second Click Challenge</title>
   <style>
     body { font-family: system-ui, sans-serif; text-align: center; margin-top: 4rem; }
     #target { font-size: 2rem; padding: 1rem 2rem; cursor: pointer; }
     #status { font-size: 1.25rem; margin: 1.5rem 0 0; }
+    #result { font-size: 1.25rem; font-weight: bold; min-height: 1.5em; margin: 0.5rem 0 0; }
     #reset { margin-top: 1rem; padding: 0.5rem 1.5rem; cursor: pointer; }
   </style>
 </head>
 <body>
-  <h1>Click Game</h1>
-  <p>Click the button as many times as you can.</p>
+  <h1>10-Second Click Challenge</h1>
+  <p>Click the button as many times as you can in 10 seconds. Your first click starts the countdown and counts as 1 point. Press Reset to play again.</p>
   <button id="target" type="button">Click me</button>
-  <p id="status" aria-live="polite"></p>
+  <p id="status"></p>
+  <p id="result" aria-live="polite"></p>
   <button id="reset" type="button">Reset</button>
   <script src="game.js"></script>
   <script>
     (function () {
       'use strict';
       var state = ClickGame.createGame();
+      var timer = null;
       var status = document.getElementById('status');
+      var result = document.getElementById('result');
       var target = document.getElementById('target');
       var resetButton = document.getElementById('reset');
 
-      function render() {
-        status.textContent = ClickGame.describe(state);
+      function setText(element, text) {
+        if (element.textContent !== text) {
+          element.textContent = text;
+        }
+      }
+
+      // Shows the new state and keeps the timer going only while a round runs.
+      function update(next, now) {
+        state = next;
+        setText(status, ClickGame.describe(state, now));
+        setText(result, ClickGame.describeResult(state));
+        if (state.phase === 'running' && timer === null) {
+          timer = setInterval(onTimer, 100);
+        } else if (state.phase !== 'running' && timer !== null) {
+          clearInterval(timer);
+          timer = null;
+        }
+      }
+
+      function onTimer() {
+        var now = performance.now();
+        update(ClickGame.tick(state, now), now);
       }
 
       target.addEventListener('click', function () {
-        state = ClickGame.click(state);
-        render();
+        var now = performance.now();
+        update(ClickGame.click(state, now), now);
       });
 
       resetButton.addEventListener('click', function () {
-        state = ClickGame.reset(state);
-        render();
+        var now = performance.now();
+        update(ClickGame.reset(state, now), now);
       });
 
-      render();
+      update(state, performance.now());
     })();
   </script>
 </body>
