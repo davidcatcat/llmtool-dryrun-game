@@ -4,6 +4,7 @@ A tiny static 10-second click challenge used only as an isolated dry-run target 
 cross-repository workflow testing (davidcattoolsproject #396 / #1230 D2).
 
 - Open `index.html` in a browser to play.
+- The game needs JavaScript to be turned on in the browser.
 - Click as many times as you can in 10 seconds. The first click starts the countdown and counts as 1 point; clicks after the time is up do not score.
 - When the time is up the page shows your score, and says so if it is a new best. Press Reset to play again.
 - A reset keeps the best score. A reset during a running round discards that round.
