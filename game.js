@@ -68,7 +68,9 @@
     if (state.phase !== 'finished') {
       return '';
     }
-    return "Time's up! Your score: " + state.score + '.' + (state.newBest ? ' New best!' : '');
+    var clicksPerSecond = (state.score / (ROUND_MS / 1000)).toFixed(1);
+    return "Time's up! Your score: " + state.score +
+      ' (' + clicksPerSecond + ' clicks per second).' + (state.newBest ? ' New best!' : '');
   }
 
   var api = {

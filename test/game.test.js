@@ -66,17 +66,23 @@ test('the best and the result do not change while the round runs', () => {
 });
 
 test('a higher score becomes the best and shows the new-best message', () => {
-  const state = playRound(createGame(), 3);
-  assert.strictEqual(state.best, 3);
-  assert.strictEqual(describeResult(state), "Time's up! Your score: 3. New best!");
+  const state = playRound(createGame(), 23);
+  assert.strictEqual(state.best, 23);
+  assert.strictEqual(
+    describeResult(state),
+    "Time's up! Your score: 23 (2.3 clicks per second). New best!"
+  );
 });
 
 test('an equal or lower score keeps the best and shows no new-best message', () => {
-  const before = reset(playRound(createGame(), 3), END);
-  for (const count of [2, 3]) {
+  const before = reset(playRound(createGame(), 20), END);
+  for (const [count, rate] of [[2, '0.2'], [20, '2.0']]) {
     const state = playRound(before, count);
-    assert.strictEqual(state.best, 3);
-    assert.strictEqual(describeResult(state), "Time's up! Your score: " + count + '.');
+    assert.strictEqual(state.best, 20);
+    assert.strictEqual(
+      describeResult(state),
+      "Time's up! Your score: " + count + ' (' + rate + ' clicks per second).'
+    );
   }
 });
 
