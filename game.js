@@ -69,8 +69,15 @@
       return '';
     }
     var clicksPerSecond = (state.score / (ROUND_MS / 1000)).toFixed(1);
+    var missing = state.best - state.score;
+    var comparison = '';
+    if (state.newBest) {
+      comparison = ' New best!';
+    } else if (missing > 0) {
+      comparison = ' ' + missing + (missing === 1 ? ' click' : ' clicks') + ' short of your best.';
+    }
     return "Time's up! Your score: " + state.score +
-      ' (' + clicksPerSecond + ' clicks per second).' + (state.newBest ? ' New best!' : '');
+      ' (' + clicksPerSecond + ' clicks per second).' + comparison;
   }
 
   var api = {

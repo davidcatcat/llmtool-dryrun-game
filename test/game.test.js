@@ -74,15 +74,16 @@ test('a higher score becomes the best and shows the new-best message', () => {
   );
 });
 
-test('an equal or lower score keeps the best and shows no new-best message', () => {
+test('an equal or lower score keeps the best and only a lower one shows the missing clicks', () => {
   const before = reset(playRound(createGame(), 20), END);
-  for (const [count, rate] of [[2, '0.2'], [20, '2.0']]) {
+  for (const [count, expected] of [
+    [2, "Time's up! Your score: 2 (0.2 clicks per second). 18 clicks short of your best."],
+    [19, "Time's up! Your score: 19 (1.9 clicks per second). 1 click short of your best."],
+    [20, "Time's up! Your score: 20 (2.0 clicks per second)."]
+  ]) {
     const state = playRound(before, count);
     assert.strictEqual(state.best, 20);
-    assert.strictEqual(
-      describeResult(state),
-      "Time's up! Your score: " + count + ' (' + rate + ' clicks per second).'
-    );
+    assert.strictEqual(describeResult(state), expected);
   }
 });
 
